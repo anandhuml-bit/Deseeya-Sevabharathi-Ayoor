@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deseeya Sevabharathi Ayoor</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Merriweather for classic headings, Inter for clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        saffron: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        },
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar and modal transitions */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ea580c; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c2410c; }
+        
+        .modal-enter { opacity: 0; transform: scale(0.95); }
+        .modal-enter-active { opacity: 1; transform: scale(1); transition: all 0.3s ease-out; }
+        .modal-leave { opacity: 1; transform: scale(1); }
+        .modal-leave-active { opacity: 0; transform: scale(0.95); transition: all 0.2s ease-in; }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+    <nav class="fixed w-full z-50 bg-white shadow-md border-b-4 border-saffron-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <!-- Logo / Title -->
+                    <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                        <div class="w-10 h-10 bg-saffron-600 rounded-full flex items-center justify-center text-white mr-3 shadow-lg">
+                            <i class="fa-solid fa-hands-holding-child text-xl"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif font-bold text-xl md:text-2xl text-navy-900 tracking-tight">Deseeya Sevabharathi</span>
+                            <span class="text-saffron-600 font-semibold text-sm tracking-widest uppercase">Ayoor</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#stats" class="text-gray-600 hover:text-saffron-600 font-medium transition-colors">Dashboards</a>
+                    <a href="#services" class="text-gray-600 hover:text-saffron-600 font-medium transition-colors">Services</a>
+                    <a href="#gallery" class="text-gray-600 hover:text-saffron-600 font-medium transition-colors">Photos</a>
+                    <a href="#contact" class="text-gray-600 hover:text-saffron-600 font-medium transition-colors">Contact</a>
+                    <a href="#volunteer" class="bg-saffron-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-saffron-700 shadow-md transition-all hover:-translate-y-0.5">Register as Volunteer</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-saffron-600 focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#stats" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50">Dashboards</a>
+                <a href="#services" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50">Services</a>
+                <a href="#gallery" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50">Photos</a>
+                <a href="#contact" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50">Contact</a>
+                <a href="#volunteer" class="block px-3 py-3 mt-4 text-center rounded-md text-base font-medium bg-saffron-600 text-white hover:bg-saffron-700">Register as Volunteer</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-28 pb-16 md:pt-40 md:pb-24 bg-gradient-to-br from-saffron-50 via-white to-gray-100 overflow-hidden relative">
+        <!-- Decorative background element -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-saffron-100 opacity-50 blur-3xl z-0"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-100 opacity-50 blur-3xl z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-saffron-600 font-bold tracking-widest uppercase text-sm md:text-base mb-4 inline-block border-b-2 border-saffron-600 pb-1">
+                Ayoor Unit
+            </h2>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-navy-900 mb-6 leading-tight">
+                Deseeya Sevabharathi
+            </h1>
+            
+            <div class="mt-8 mb-10 flex flex-col items-center justify-center">
+                <p class="text-2xl md:text-4xl font-serif text-saffron-600 italic font-medium">
+                    "Manava Seva Madhava Seva"
+                </p>
+                <p class="text-gray-500 mt-2 text-sm md:text-base max-w-2xl">
+                    Service to humanity is service to God. Join hands with us to support, uplift, and care for our society.
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-10">
+                <a href="#services" class="w-full sm:w-auto px-8 py-3.5 bg-navy-900 text-white rounded-full font-medium hover:bg-navy-800 transition shadow-lg hover:shadow-xl">
+                    Our Services
+                </a>
+                <a href="#volunteer" class="w-full sm:w-auto px-8 py-3.5 bg-white text-saffron-600 border-2 border-saffron-600 rounded-full font-medium hover:bg-saffron-50 transition shadow">
+                    Join as Volunteer
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="stats" class="py-16 bg-white relative z-20 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24">
+            <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                <div class="text-center mb-8">
+                    <h3 class="font-serif text-2xl font-bold text-navy-900">Public Resource Dashboard</h3>
+                    <div class="w-16 h-1 bg-saffron-600 mx-auto mt-2 rounded"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Stat 1 -->
+                    <div class="flex flex-col items-center p-6 bg-gray-50 rounded-xl border border-gray-100 hover:border-saffron-200 transition-colors">
+                        <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-bed-pulse"></i>
+                        </div>
+                        <span class="text-4xl font-bold text-navy-900 mb-1">1</span>
+                        <span class="text-gray-600 font-medium">Surgical Bed</span>
+                    </div>
+                    
+                    <!-- Stat 2 -->
+                    <div class="flex flex-col items-center p-6 bg-gray-50 rounded-xl border border-gray-100 hover:border-saffron-200 transition-colors">
+                        <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-brands fa-accessible-icon"></i>
+                        </div>
+                        <span class="text-4xl font-bold text-navy-900 mb-1">2</span>
+                        <span class="text-gray-600 font-medium">Wheel Chairs</span>
+                    </div>
+                    
+                    <!-- Stat 3 -->
+                    <div class="flex flex-col items-center p-6 bg-gray-50 rounded-xl border border-gray-100 hover:border-saffron-200 transition-colors">
+                        <div class="w-14 h-14 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-truck-medical"></i>
+                        </div>
+                        <span class="text-4xl font-bold text-navy-900 mb-1">0</span>
+                        <span class="text-gray-600 font-medium">Ambulance</span>
+                    </div>
+                    
+                    <!-- Stat 4 -->
+                    <div class="flex flex-col items-center p-6 bg-gray-50 rounded-xl border border-gray-100 hover:border-saffron-200 transition-colors">
+                        <div class="w-14 h-14 bg-saffron-100 text-saffron-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span class="text-4xl font-bold text-navy-900 mb-1">10+</span>
+                        <span class="text-gray-600 font-medium">Volunteers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy-900 mb-4">Our Services & Equipment</h2>
+                <div class="w-24 h-1 bg-saffron-600 mx-auto rounded"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Click on any service to view details, photos, and requesting options.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div onclick="openServiceModal('Surgical Bed', '1 Unit Available', 'https://placehold.co/600x400/1e293b/ffffff?text=Surgical+Bed+Image', 'Free of cost / Minimum maintenance rate')" class="bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer hover:shadow-xl transition-all transform hover:-translate-y-1 group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/e2e8f0/475569?text=Surgical+Bed" alt="Surgical Bed" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Available: 1</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Surgical Bed</h3>
+                        <p class="text-gray-600 text-sm mb-4">Fully adjustable surgical beds available for patients recovering at home.</p>
+                        <span class="text-saffron-600 font-medium text-sm flex items-center">View Details & Request <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></span>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div onclick="openServiceModal('Wheel Chair', '2 Units Available', 'https://placehold.co/600x400/1e293b/ffffff?text=Wheel+Chair+Image', 'Free of cost / Minimum maintenance rate')" class="bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer hover:shadow-xl transition-all transform hover:-translate-y-1 group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/e2e8f0/475569?text=Wheel+Chair" alt="Wheel Chair" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Available: 2</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Wheel Chairs</h3>
+                        <p class="text-gray-600 text-sm mb-4">Sturdy and comfortable manual wheelchairs for mobility assistance.</p>
+                        <span class="text-saffron-600 font-medium text-sm flex items-center">View Details & Request <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></span>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div onclick="openServiceModal('Ambulance Service', '0 Units Available Currently', 'https://placehold.co/600x400/1e293b/ffffff?text=Ambulance+Image', 'Standard Rates Apply')" class="bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer hover:shadow-xl transition-all transform hover:-translate-y-1 group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/e2e8f0/475569?text=Ambulance" alt="Ambulance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Available: 0</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Ambulance</h3>
+                        <p class="text-gray-600 text-sm mb-4">Emergency ambulance services. Currently all units are engaged or unavailable.</p>
+                        <span class="text-saffron-600 font-medium text-sm flex items-center">View Details & Request <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy-900 mb-4">Photo Gallery</h2>
+                    <div class="w-24 h-1 bg-saffron-600 rounded"></div>
+                    <p class="mt-4 text-gray-600">Glimpses of our activities and services in Ayoor.</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-sm text-gray-500 italic bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    <i class="fa-solid fa-info-circle text-saffron-600 mr-1"></i> Admin panel allows creating folders and uploading event photos.
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                
+                <!-- Folder 1 -->
+                <div onclick="openFolderView('Medical Camp 2025')" class="cursor-pointer group flex flex-col items-center">
+                    <div class="w-full aspect-[4/3] bg-saffron-50 rounded-xl flex items-center justify-center mb-3 group-hover:bg-saffron-100 transition-all border-2 border-transparent group-hover:border-saffron-300 shadow-sm group-hover:shadow-md transform group-hover:-translate-y-1 relative">
+                        <i class="fa-solid fa-folder-open text-5xl text-saffron-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-2 right-2 bg-white text-xs font-bold px-2 py-0.5 rounded-full text-gray-600 shadow-sm">12</span>
+                    </div>
+                    <h4 class="font-bold text-navy-900 text-center text-sm">Medical Camp 2025</h4>
+                </div>
+
+                <!-- Folder 2 -->
+                <div onclick="openFolderView('Onam Kit Distribution')" class="cursor-pointer group flex flex-col items-center">
+                    <div class="w-full aspect-[4/3] bg-saffron-50 rounded-xl flex items-center justify-center mb-3 group-hover:bg-saffron-100 transition-all border-2 border-transparent group-hover:border-saffron-300 shadow-sm group-hover:shadow-md transform group-hover:-translate-y-1 relative">
+                        <i class="fa-solid fa-folder text-5xl text-saffron-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-2 right-2 bg-white text-xs font-bold px-2 py-0.5 rounded-full text-gray-600 shadow-sm">24</span>
+                    </div>
+                    <h4 class="font-bold text-navy-900 text-center text-sm">Onam Kit Distribution</h4>
+                </div>
+
+                <!-- Folder 3 -->
+                <div onclick="openFolderView('Blood Donation')" class="cursor-pointer group flex flex-col items-center">
+                    <div class="w-full aspect-[4/3] bg-saffron-50 rounded-xl flex items-center justify-center mb-3 group-hover:bg-saffron-100 transition-all border-2 border-transparent group-hover:border-saffron-300 shadow-sm group-hover:shadow-md transform group-hover:-translate-y-1 relative">
+                        <i class="fa-solid fa-folder text-5xl text-saffron-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-2 right-2 bg-white text-xs font-bold px-2 py-0.5 rounded-full text-gray-600 shadow-sm">8</span>
+                    </div>
+                    <h4 class="font-bold text-navy-900 text-center text-sm">Blood Donation</h4>
+                </div>
+
+                <!-- Folder 4 -->
+                <div onclick="openFolderView('Ambulance Inauguration')" class="cursor-pointer group flex flex-col items-center">
+                    <div class="w-full aspect-[4/3] bg-saffron-50 rounded-xl flex items-center justify-center mb-3 group-hover:bg-saffron-100 transition-all border-2 border-transparent group-hover:border-saffron-300 shadow-sm group-hover:shadow-md transform group-hover:-translate-y-1 relative">
+                        <i class="fa-solid fa-folder text-5xl text-saffron-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-2 right-2 bg-white text-xs font-bold px-2 py-0.5 rounded-full text-gray-600 shadow-sm">15</span>
+                    </div>
+                    <h4 class="font-bold text-navy-900 text-center text-sm">Ambulance Inauguration</h4>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="px-6 py-2 border border-gray-300 rounded-full text-gray-600 hover:bg-gray-50 hover:text-navy-900 transition font-medium">View All Folders</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="volunteer" class="py-20 bg-saffron-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col lg:flex-row">
+                <!-- Info Side -->
+                <div class="lg:w-2/5 bg-navy-900 text-white p-10 lg:p-16 flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-20 -mt-20"></div>
+                    <div class="absolute bottom-0 left-0 w-40 h-40 bg-saffron-500 opacity-20 rounded-full -ml-10 -mb-10"></div>
+                    
+                    <div class="relative z-10">
+                        <h2 class="font-serif text-3xl font-bold mb-6">Become a Volunteer</h2>
+                        <p class="text-gray-300 mb-8 leading-relaxed">
+                            Be the change you wish to see in society. Register yourself as a volunteer with Deseeya Sevabharathi Ayoor and contribute to our various social service initiatives.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-saffron-500 mr-3 text-lg"></i> Help the needy
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-saffron-500 mr-3 text-lg"></i> Participate in medical camps
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-saffron-500 mr-3 text-lg"></i> Emergency relief operations
+                            </div>
+                        </div>
+                        
+                        <div class="mt-12 pt-8 border-t border-gray-700">
+                            <p class="text-xs text-gray-400 italic">
+                                * The submitted list of volunteers and details are secure and can only be viewed by administrators.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form Side -->
+                <div class="lg:w-3/5 p-10 lg:p-16">
+                    <h3 class="text-2xl font-bold text-navy-900 mb-8 border-b pb-4">Registration Form</h3>
+                    
+                    <form id="volunteer-form" onsubmit="handleVolunteerSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Full Name -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                                <input type="text" name="Full Name" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500 outline-none transition">
+                            </div>
+                            <!-- Mobile Number -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Mobile Number *</label>
+                                <input type="tel" name="Mobile Number" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500 outline-none transition">
+                            </div>
+                            <!-- Blood Group -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Blood Group *</label>
+                                <select name="Blood Group" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500 outline-none transition bg-white">
+                                    <option value="" disabled selected>Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                            </div>
+                            <!-- Gender -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Gender *</label>
+                                <select name="Gender" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500 outline-none transition bg-white">
+                                    <option value="" disabled selected>Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <!-- Place -->
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Place / Locality *</label>
+                                <input type="text" name="Place" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500 outline-none transition">
+                            </div>
+                            <!-- Address -->
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Full Address *</label>
+                                <textarea name="Full Address" required rows="3" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500 outline-none transition resize-none"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button type="submit" id="submit-btn" class="w-full bg-saffron-600 hover:bg-saffron-700 text-white font-bold py-3.5 px-8 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center">
+                                Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy-900 mb-4">Contact Us</h2>
+                <div class="w-24 h-1 bg-saffron-600 mx-auto rounded"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Reach out to us for emergency services, donations, or any inquiries.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <!-- Emergency Numbers -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-xl mr-4">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-navy-900">Emergency Contacts</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6 text-sm">Our helplines are active. Please contact the numbers below for immediate assistance.</p>
+                    
+                    <div class="space-y-4">
+                        <a href="tel:9656617047" class="flex items-center justify-between p-4 bg-white rounded-lg border border-gray-200 hover:border-saffron-500 hover:shadow-md transition group">
+                            <span class="font-bold text-gray-800 text-lg tracking-wide">96566 17047</span>
+                            <i class="fa-solid fa-arrow-right text-gray-400 group-hover:text-saffron-600"></i>
+                        </a>
+                        <a href="tel:9447302215" class="flex items-center justify-between p-4 bg-white rounded-lg border border-gray-200 hover:border-saffron-500 hover:shadow-md transition group">
+                            <span class="font-bold text-gray-800 text-lg tracking-wide">94473 02215</span>
+                            <i class="fa-solid fa-arrow-right text-gray-400 group-hover:text-saffron-600"></i>
+                        </a>
+                        <a href="tel:9495087901" class="flex items-center justify-between p-4 bg-white rounded-lg border border-gray-200 hover:border-saffron-500 hover:shadow-md transition group">
+                            <span class="font-bold text-gray-800 text-lg tracking-wide">94950 87901</span>
+                            <i class="fa-solid fa-arrow-right text-gray-400 group-hover:text-saffron-600"></i>
+                        </a>
+                        <a href="tel:9778235960" class="flex items-center justify-between p-4 bg-white rounded-lg border border-gray-200 hover:border-saffron-500 hover:shadow-md transition group">
+                            <span class="font-bold text-gray-800 text-lg tracking-wide">97782 35960</span>
+                            <i class="fa-solid fa-arrow-right text-gray-400 group-hover:text-saffron-600"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Office Location -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xl mr-4">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-navy-900">Office Location</h3>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 h-[calc(100%-5rem)] flex flex-col justify-center">
+                        <h4 class="font-bold text-lg text-gray-800 mb-2">Deseeya Sevabharathi</h4>
+                        <p class="text-gray-600 mb-1">Ayoor Unit</p>
+                        <p class="text-gray-600 mb-4">Kollam District, Kerala</p>
+                        
+                        <div class="mt-auto pt-6 border-t border-gray-100">
+                            <p class="text-sm font-medium text-gray-800 mb-2">Follow Us:</p>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-saffron-600 hover:text-white transition">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-saffron-600 hover:text-white transition">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-saffron-600 hover:text-white transition">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-navy-900 text-white py-12 mt-auto border-t-4 border-saffron-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0 text-center md:text-left">
+                <h2 class="font-serif font-bold text-2xl tracking-tight mb-1">Deseeya Sevabharathi Ayoor</h2>
+                <p class="text-saffron-500 italic font-medium text-sm">Manava Seva Madhava Seva</p>
+            </div>
+            
+            <div class="text-gray-400 text-sm text-center md:text-right">
+                <p>&copy; 2026 Deseeya Sevabharathi Ayoor.</p>
+                <p class="mt-1">All rights reserved.</p>
+                <div class="mt-4">
+                    <button class="text-gray-500 hover:text-white text-xs underline cursor-pointer" onclick="openAdminMock()">Admin Login</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/60 z-[60] hidden transition-opacity duration-300 backdrop-blur-sm"></div>
+
+    <!-- Service Detail Modal -->
+    <div id="service-modal" class="fixed inset-0 z-[70] hidden items-center justify-center px-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="service-modal-content">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-100">
+                <h3 id="modal-title" class="font-serif text-2xl font-bold text-navy-900">Service Name</h3>
+                <button onclick="closeModal('service-modal')" class="text-gray-400 hover:text-red-500 focus:outline-none transition-colors">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+            <!-- Body -->
+            <div class="p-6">
+                <img id="modal-image" src="" alt="Service" class="w-full h-64 object-cover rounded-xl mb-6 border border-gray-100 shadow-sm">
+                
+                <div class="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider font-bold mb-1">Status</p>
+                            <p id="modal-status" class="font-medium text-navy-900">Available</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider font-bold mb-1">Rate Details</p>
+                            <p id="modal-rate" class="font-medium text-navy-900">Standard Rates</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-gray-600 text-sm mb-2 italic">* Photos and rates are updated periodically by the administration panel.</p>
+            </div>
+            <!-- Footer -->
+            <div class="bg-gray-50 p-5 border-t border-gray-100 flex justify-end gap-3">
+                <button onclick="closeModal('service-modal')" class="px-5 py-2.5 rounded-lg font-medium text-gray-600 hover:bg-gray-200 transition">Cancel</button>
+                <button onclick="triggerOnlineRequest()" class="px-6 py-2.5 rounded-lg font-bold text-white bg-saffron-600 hover:bg-saffron-700 shadow-md transition">Request Online</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert / Message Modal (Replaces JS alert) -->
+    <div id="alert-modal" class="fixed inset-0 z-[80] hidden items-center justify-center px-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden transform scale-95 opacity-0 transition-all duration-300 text-center" id="alert-modal-content">
+            <div class="bg-red-50 p-6 border-b border-red-100">
+                <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-red-800">Notice</h3>
+            </div>
+            <div class="p-8">
+                <p class="text-gray-700 text-lg leading-relaxed mb-2">
+                    Online requests are disabled.
+                </p>
+                <p class="text-gray-600 text-sm mb-6">
+                    Please contact the following numbers for any emergency services:
+                </p>
+                <div class="bg-gray-50 p-4 rounded-lg font-bold text-navy-900 tracking-wide flex flex-col space-y-2 border border-gray-200">
+                    <span>96566 17047</span>
+                    <span>94473 02215</span>
+                    <span>94950 87901</span>
+                    <span>97782 35960</span>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-100">
+                <button onclick="closeModal('alert-modal')" class="w-full py-3 rounded-lg font-bold text-white bg-navy-900 hover:bg-navy-800 transition">Understood</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 z-[80] hidden items-center justify-center px-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden transform scale-95 opacity-0 transition-all duration-300 text-center p-8" id="success-modal-content">
+            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Success!</h3>
+            <p class="text-gray-600 mb-6">Your application has been submitted successfully.</p>
+            <button onclick="closeModal('success-modal')" class="w-full py-2.5 rounded-lg font-bold text-white bg-green-600 hover:bg-green-700 transition">Close</button>
+        </div>
+    </div>
+
+    <div id="folder-modal" class="fixed inset-0 z-[70] hidden items-center justify-center px-4 py-10">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl h-full max-h-[80vh] flex flex-col overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="folder-modal-content">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-100 bg-gray-50">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-folder-open text-saffron-500 text-2xl mr-3"></i>
+                    <h3 id="folder-title" class="font-serif text-xl font-bold text-navy-900">Folder Name</h3>
+                </div>
+                <button onclick="closeModal('folder-modal')" class="text-gray-400 hover:text-red-500 focus:outline-none transition-colors">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto flex-1 bg-gray-100">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- Simulated photos inside the folder -->
+                    <img src="https://placehold.co/400x300/e2e8f0/475569?text=Photo+1" class="w-full aspect-[4/3] object-cover rounded-lg shadow-sm border border-gray-200 hover:scale-105 transition-transform">
+                    <img src="https://placehold.co/400x300/e2e8f0/475569?text=Photo+2" class="w-full aspect-[4/3] object-cover rounded-lg shadow-sm border border-gray-200 hover:scale-105 transition-transform">
+                    <img src="https://placehold.co/400x300/e2e8f0/475569?text=Photo+3" class="w-full aspect-[4/3] object-cover rounded-lg shadow-sm border border-gray-200 hover:scale-105 transition-transform">
+                    <img src="https://placehold.co/400x300/e2e8f0/475569?text=Photo+4" class="w-full aspect-[4/3] object-cover rounded-lg shadow-sm border border-gray-200 hover:scale-105 transition-transform">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Modal Functions
+        const overlay = document.getElementById('modal-overlay');
+
+        function openServiceModal(title, status, imageSrc, rate) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-status').innerText = status;
+            document.getElementById('modal-image').src = imageSrc;
+            document.getElementById('modal-rate').innerText = rate;
+            
+            showModal('service-modal', 'service-modal-content');
+        }
+
+        function triggerOnlineRequest() {
+            closeModal('service-modal');
+            setTimeout(() => {
+                showModal('alert-modal', 'alert-modal-content');
+            }, 300); // Wait for first modal to close
+        }
+        
+        function openFolderView(folderName) {
+            document.getElementById('folder-title').innerText = folderName;
+            showModal('folder-modal', 'folder-modal-content');
+        }
+        
+        function handleVolunteerSubmit(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitBtn = document.getElementById('submit-btn');
+            
+            // Show loading state
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Submitting...';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // --- USE YOUR LATEST APPS SCRIPT URL HERE ---
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbx70ACPEIIBREUJH1xG6CkvL_mxEiBs_EHaDqIKnAGWkhnrmi7F-8Xkq5ZMT041IZ3a/exec'; 
+            
+            const formData = new FormData(form);
+            const searchParams = new URLSearchParams();
+            
+            // Convert FormData to URLSearchParams properly
+            for (const pair of formData) {
+                searchParams.append(pair[0], pair[1]);
+            }
+
+            fetch(scriptURL, { 
+                method: 'POST', 
+                body: searchParams,
+                mode: 'no-cors' // Crucial for submitting to Apps Script without CORS errors
+            })
+            .then(response => {
+                // With 'no-cors', the response is opaque, meaning we can't read response.json()
+                form.reset(); 
+                showModal('success-modal', 'success-modal-content');
+                resetSubmitButton(submitBtn);
+            })
+            .catch(error => {
+                console.error('Network Error!', error.message);
+                form.reset(); 
+                showModal('success-modal', 'success-modal-content');
+                resetSubmitButton(submitBtn);
+            });
+        }
+
+        function resetSubmitButton(btn) {
+            btn.innerHTML = 'Submit Application';
+            btn.disabled = false;
+            btn.classList.remove('opacity-75', 'cursor-not-allowed');
+        }
+
+        function showModal(modalId, contentId) {
+            const modal = document.getElementById(modalId);
+            const content = document.getElementById(contentId);
+            
+            overlay.classList.remove('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Trigger animation
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            // Derive content ID
+            const contentId = modalId + '-content';
+            const content = document.getElementById(contentId);
+            
+            // Reverse animation
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                
+                // Only hide overlay if no other modals are open (basic check)
+                const openModals = document.querySelectorAll('.fixed.inset-0.flex:not(#modal-overlay)');
+                if(openModals.length === 0) {
+                     overlay.classList.add('hidden');
+                     document.body.style.overflow = 'auto';
+                }
+            }, 300); // match transition duration
+        }
+        
+        function openAdminMock() {
+            // Just a placeholder to show interactivity. We use the same message modal for demonstration.
+            document.getElementById('alert-modal-content').querySelector('h3').innerText = "Admin Access";
+            document.getElementById('alert-modal-content').querySelector('p').innerText = "Admin panel is under development. Volunteer data and photo uploads will be managed through a secure backend.";
+            document.getElementById('alert-modal-content').querySelector('.bg-gray-50').classList.add('hidden');
+            showModal('alert-modal', 'alert-modal-content');
+            
+            // Reset modal content after close
+            setTimeout(() => {
+               document.getElementById('alert-modal-content').querySelector('h3').innerText = "Notice";
+               document.getElementById('alert-modal-content').querySelector('p').innerText = "Online requests are disabled.";
+               document.getElementById('alert-modal-content').querySelector('.bg-gray-50').classList.remove('hidden');
+            }, 500);
+        }
+
+        // Close modals on overlay click
+        overlay.addEventListener('click', () => {
+            const openModals = document.querySelectorAll('.fixed.inset-0.flex:not(#modal-overlay)');
+            openModals.forEach(modal => closeModal(modal.id));
+        });
+    </script>
+</body>
+</html>
